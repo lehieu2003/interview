@@ -1,119 +1,54 @@
 # SQL API Interview Playground
 
-Mini backend theo style clean architecture để học SQL trong bối cảnh API thực tế.
+Mini backend Node.js + TypeScript để luyện SQL trong bối cảnh API thực tế.
 
-## Stack
-
-- Node.js + TypeScript
+## Công nghệ
 - Express
 - PostgreSQL (`pg`)
 - Zod (validation)
+- Swagger UI (OpenAPI)
+- Jest + Supertest (testing)
 
-## Cấu trúc
+## Kiến trúc
+Project theo layered pattern:
+- `modules/*`: `route -> controller -> service -> repository`
+- `middlewares/*`: validate, error handler, request logger
+- `db/*`: pool + transaction helper
+- `config/*`: env config
 
-```txt
-src/
-  config/
-  db/
-  middlewares/
-  modules/
-    users/
-    products/
-    orders/
-  types/
-  utils/
-```
-
-## Setup
-
-1. Tạo DB PostgreSQL, ví dụ: `interview_api`
-2. Copy env:
-   - `cp .env.example .env` (Windows có thể tự tạo file `.env`)
+## Chạy dự án
+1. Tạo database, ví dụ `interview_api`
+2. Tạo `.env` từ `.env.example`
 3. Chạy schema:
    - `psql -d interview_api -f schema.sql`
-4. Cài dependency:
+4. Cài package:
    - `npm install`
-5. Chạy dev:
+5. Chạy server:
    - `npm run dev`
 
-## Testing
+## Biến môi trường
+- `PORT`: cổng server (mặc định 3000)
+- `DATABASE_URL`: connection string PostgreSQL
+- `ALLOWED_ORIGINS`: danh sách origin được phép gọi API, ngăn cách bằng dấu phẩy
 
-- `npm test`: chạy toàn bộ test
-- `npm run test:watch`: watch mode
-- `npm run test:coverage`: xuất báo cáo coverage
-- `npm run test:ci`: mode CI (coverage + worker giới hạn)
+## API chính
+- `GET /health`: health check
+- `GET /docs`: Swagger UI
+- `GET /openapi.json`: OpenAPI JSON
+- `POST /users`: tạo/upsert user theo email
+- `GET /products`: danh sách sản phẩm + filter + pagination
+- `POST /orders/checkout`: checkout bằng transaction
+- `GET /orders/:id`: order detail với join nhiều bảng
 
-## Endpoints
+## Test
+- `npm test`
+- `npm run test:watch`
+- `npm run test:coverage`
+- `npm run test:ci`
 
-### `GET /health`
-Health check.
-
-### `GET /docs`
-Swagger UI.
-
-### `GET /openapi.json`
-Raw OpenAPI spec for Postman/Insomnia import.
-
-### `POST /users`
-Tạo user (upsert theo email).
-
-```json
-{
-  "email": "alice@example.com",
-  "fullName": "Alice Nguyen"
-}
-```
-
-SQL chính:
-- `INSERT ... ON CONFLICT ... RETURNING`
-
-### `GET /products?page=1&pageSize=20&keyword=mouse&minPrice=10&maxPrice=100`
-Danh sách sản phẩm có filter + pagination.
-
-SQL chính:
-- `SELECT ... WHERE ... ORDER BY ... LIMIT/OFFSET`
-- `COUNT(*)` cho metadata phân trang
-
-### `POST /orders/checkout`
-Checkout theo transaction.
-
-```json
-{
-  "userId": 1,
-  "items": [
-    { "productId": 1, "quantity": 1 },
-    { "productId": 2, "quantity": 2 }
-  ]
-}
-```
-
-SQL chính:
-- `BEGIN/COMMIT/ROLLBACK`
-- `SELECT ... FOR UPDATE` lock stock
-- `UPDATE products SET stock = stock - ?`
-- `INSERT orders`
-- `INSERT order_items`
-- `INSERT payments`
-
-### `GET /orders/:id`
-Lấy order detail bằng `JOIN`.
-
-SQL chính:
-- `JOIN orders/users/order_items/products`
-
-## Mapping SQL theo ngữ cảnh API
-
-- `SELECT`: đọc tài nguyên (`GET /products`, `GET /orders/:id`)
-- `INSERT`: tạo tài nguyên (`POST /users`, tạo order/payment)
-- `UPDATE`: cập nhật trạng thái/tồn kho (`checkout`)
-- `DELETE`: chưa bật endpoint, nhưng áp dụng cho xóa cart item/post
-- `JOIN`: gom dữ liệu liên quan để trả response nested
-- `GROUP BY`: thường dùng cho dashboard/admin analytics
-- `Window function`: top N, rolling metrics, latest per group
-
-## Gợi ý mở rộng để luyện interview
-
-- Thêm endpoint `GET /admin/revenue-by-day` dùng `GROUP BY DATE(created_at)`
-- Thêm endpoint `GET /products/top-by-category` dùng `ROW_NUMBER() OVER (...)`
-- Thêm soft delete (`deleted_at`) và query filter
-- Thêm idempotency key cho payment webhook
+## SQL pattern đang dùng
+- CRUD: `SELECT`, `INSERT`, `UPDATE`
+- `JOIN` để trả dữ liệu tổng hợp
+- `ON CONFLICT` cho upsert
+- Transaction: `BEGIN/COMMIT/ROLLBACK`
+- `SELECT ... FOR UPDATE` để lock stock khi checkout

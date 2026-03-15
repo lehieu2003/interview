@@ -4,7 +4,7 @@ import { AppError } from "../types/errors";
 
 export function errorHandler(
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ) {
@@ -15,6 +15,12 @@ export function errorHandler(
   if (err instanceof ZodError) {
     return res.status(422).json({ message: err.issues[0]?.message ?? "Invalid input" });
   }
+
+  console.error("Unhandled error", {
+    method: req.method,
+    path: req.path,
+    error: err instanceof Error ? err.message : String(err)
+  });
 
   return res.status(500).json({ message: "Internal server error" });
 }
