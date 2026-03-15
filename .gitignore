@@ -1,0 +1,7 @@
+.env
+.env.*
+
+coverage
+.agents
+
+node_modules

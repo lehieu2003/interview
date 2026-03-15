@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.orderRouter = void 0;
+const express_1 = require("express");
+const async_handler_1 = require("../../middlewares/async-handler");
+const validate_1 = require("../../middlewares/validate");
+const order_controller_1 = require("./order.controller");
+const order_schema_1 = require("./order.schema");
+const orderRouter = (0, express_1.Router)();
+exports.orderRouter = orderRouter;
+orderRouter.post("/checkout", (0, validate_1.validate)(order_schema_1.checkoutSchema), (0, async_handler_1.asyncHandler)(order_controller_1.checkoutController));
+orderRouter.get("/:id", (0, validate_1.validate)(order_schema_1.orderIdParamSchema), (0, async_handler_1.asyncHandler)(order_controller_1.getOrderDetailController));

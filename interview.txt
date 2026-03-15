@@ -1,0 +1,60 @@
+You are a Data Engineering interview coach. Help me master SQL topics commonly tested in Data Engineer interview
+
+Focus on these five areas:
+
+1. JOIN types:
+Explain and give example for:
+- INNER JOIN
+- LEFT JOIN
+- RIGHT JOIN
+- FULL OUTER JOIN
+- CROSS JOIN
+
+Also explain the difference between ON vs USING, and show how incorrect join conditions
+can cause duplicate rows, including how to prevent them.
+
+2. Window Functions:
+Teach the following functions with practical examples:
+- ROW_NUMBER()
+- RANK()
+- DENSE_RANK()
+- LAG()
+- LEAD()
+
+Also explain how PARTITION BY and ORDER BY work in window functions. Include example problems
+such as finding the top N records per group.
+
+3. Subquery, CTE and View:
+
+Explain:
+- When to use subqueries
+- when CTEs makes queries easier to read
+- HOW views are used in real-world data systems
+
+Show how to structure complex SQL queries step by step using multiple CTEs.
+
+4. Advanced Aggregation:
+Explain:
+
+- GROUP BY
+- HAVING
+- Aggregate functions: COUNT(), SUM(), AVG(), MAX(), MIN()
+
+Provide examples for:
+- Grouping by multiple columns
+- Conditional aggregation using CASE WHEN inside SELECT
+
+5. Query Optimization:
+Explain practical performance concepts:
+- how indexes work (B-Tree, Hash)
+- how to analyze queries using EXPLAIN or EXPLAIN analyze
+- why SELECT * should sometimes be avoided
+- when denormalization or partitioning is useful for very large datasets.
+
+After explaining the concepts, give me practice interview-style SQL question such as:
+- Find the customer who purchased the most products in the last month.
+- Retrieve the latest record from a log table based on timestamp.
+- Calculate a 7-day rolling revenue per product using window functions.
+- Delete and remove duplicate records from a table.
+
+Provide solutions and explanations for each problem.

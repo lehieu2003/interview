@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.userRouter = void 0;
+const express_1 = require("express");
+const async_handler_1 = require("../../middlewares/async-handler");
+const validate_1 = require("../../middlewares/validate");
+const user_controller_1 = require("./user.controller");
+const user_schema_1 = require("./user.schema");
+const userRouter = (0, express_1.Router)();
+exports.userRouter = userRouter;
+userRouter.post("/", (0, validate_1.validate)(user_schema_1.createUserSchema), (0, async_handler_1.asyncHandler)(user_controller_1.createUserController));
